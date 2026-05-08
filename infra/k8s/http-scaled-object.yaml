@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: practical-mendeleev-024ae7299b-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-f5a9e6-coll-cb6af1fb1b17412c9aa0c11a588622b7/ # e.g. /infallible-naveen-... practical-mendeleev-024ae7299b/
+  scaleTargetRef:
+    name: practical-mendeleev-024ae7299b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: practical-mendeleev-024ae7299b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

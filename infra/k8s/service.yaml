@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: practical-mendeleev-024ae7299b-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: practical-mendeleev-024ae7299b
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
